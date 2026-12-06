@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelEase - Destinations</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .media-card {
+            background: var(--white);
+            padding: 22px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .media-card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .media-card audio,
+        .media-card video,
+        .media-card iframe {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 8px;
+        }
+
+        .media-card iframe {
+            height: 220px;
+            border: none;
+        }
+
+        .graphics-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .graphics-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .graphics-card h3 {
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .graphics-card canvas,
+        .graphics-card svg {
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="home.html" class="logo">Travel<span>Ease</span></a>
+        <button id="menuToggle" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+        <nav id="mainNav">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="destinations.html" class="active">Destinations</a>
+            <a href="packages.html">Packages</a>
+            <a href="API.html">API</a>
+            <a href="bootstrap-page.html">Bootstrap</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="small-hero">
+            <span class="hero-badge">Top Travel Spots</span>
+            <h2>Popular Destinations</h2>
+            <p>Explore the world's most beautiful places, travel media, and scenic graphics.</p>
+        </section>
+
+        <section class="section">
+            <div class="section-title">
+                <h2>Top Destinations</h2>
+                <p>Handpicked international getaways loved by travelers.</p>
+            </div>
+            <div class="grid-container">
+                <article class="card">
+                    <div class="icon-box">&#128508;</div>
+                    <h3>Paris, France</h3>
+                    <p>Experience romance, art, cuisine, and iconic landmarks across the City of Light.</p>
+                </article>
+                <article class="card">
+                    <div class="icon-box">&#127965;</div>
+                    <h3>Bali, Indonesia</h3>
+                    <p>Beautiful beaches, lush jungles, temples, and unforgettable tropical adventures.</p>
+                </article>
+                <article class="card">
+                    <div class="icon-box">&#127956;</div>
+                    <h3>Switzerland</h3>
+                    <p>Scenic Alpine trains, snow-capped peaks, and breathtaking lakefront landscapes.</p>
+                </article>
+                <article class="card">
+                    <div class="icon-box">&#127754;</div>
+                    <h3>Maldives</h3>
+                    <p>Crystal-clear lagoons, coral reefs, and tranquil luxury island resorts.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section-alt">
+            <div class="section-title">
+                <h2>Audio &amp; Video Gallery</h2>
+                <p>Listen to travel vibes and watch scenic destination previews.</p>
+            </div>
+            <div class="grid-container">
+                <div class="media-card">
+                    <h3>Travel Audio</h3>
+                    <p style="color: var(--muted); font-size: 14px;">Relaxing soundtrack for your trip planning.</p>
+                    <audio controls>
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+                <div class="media-card">
+                    <h3>Travel Video</h3>
+                    <p style="color: var(--muted); font-size: 14px;">Nature &amp; destination clip preview.</p>
+                    <video controls>
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="media-card">
+                    <h3>Future Travel Video</h3>
+                    <p style="color: var(--muted); font-size: 14px;">Featured travel video embed.</p>
+                    <iframe src="https://www.youtube.com/embed/tgbNymZ7vqY" title="Travel Showcase Video" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-title">
+                <h2>Canvas &amp; SVG Graphics</h2>
+                <p>Animated scenic travel landscape rendered with HTML5 Canvas and SVG.</p>
+            </div>
+            <div class="graphics-container">
+                <div class="graphics-card">
+                    <h3>Canvas Scenic Landscape</h3>
+                    <canvas id="myCanvas" width="450" height="220"></canvas>
+                </div>
+
+                <div class="graphics-card">
+                    <h3>SVG Travel Emblem</h3>
+                    <svg viewBox="0 0 400 220" role="img" aria-label="SVG Travel Graphic">
+                        <defs>
+                            <linearGradient id="travelSky" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0b1120" />
+                                <stop offset="100%" stop-color="#5b21b6" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="10" y="10" width="380" height="200" rx="16" fill="url(#travelSky)" />
+                        <circle cx="315" cy="65" r="32" fill="#facc15">
+                            <animate attributeName="r" values="30;35;30" dur="3s" repeatCount="indefinite" />
+                        </circle>
+                        <polygon points="35,175 135,70 235,175" fill="#06b6d4" opacity="0.85" />
+                        <polygon points="155,175 250,85 350,175" fill="#7c3aed" opacity="0.9" />
+                        <line x1="20" y1="175" x2="380" y2="175" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" />
+                        <circle cx="80" cy="48" r="10" fill="#ffffff" opacity="0.8">
+                            <animate attributeName="cx" values="60;150;60" dur="7s" repeatCount="indefinite" />
+                        </circle>
+                    </svg>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3>TravelEase</h3>
+                <p>Your trusted travel partner for amazing destinations worldwide.</p>
+            </div>
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="API.html">API</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-box">
+                <h3>Contact</h3>
+                <p>Ahmedabad, Gujarat, India</p>
+                <p>+91 98765 43210</p>
+                <p>info@travelease.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TravelEase. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const canvas = document.getElementById("myCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let progress = 0;
+
+        function drawTravelScene() {
+            progress = Math.min(progress + 0.025, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            // Sky gradient
+            const sky = ctx.createLinearGradient(0, 0, 0, 180);
+            sky.addColorStop(0, "#0b1120");
+            sky.addColorStop(1, "#06b6d4");
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, 450, 220);
+
+            // Animated rising sun
+            const sunY = 120 - 70 * eased;
+            ctx.beginPath();
+            ctx.arc(370, sunY, 26, 0, Math.PI * 2);
+            ctx.fillStyle = "#fde047";
+            ctx.fill();
+
+            // Mountain 1
+            ctx.beginPath();
+            ctx.moveTo(20, 185);
+            ctx.lineTo(140, 185 - 105 * eased);
+            ctx.lineTo(260, 185);
+            ctx.fillStyle = "#5b21b6";
+            ctx.fill();
+
+            // Mountain 2
+            ctx.beginPath();
+            ctx.moveTo(180, 185);
+            ctx.lineTo(295, 185 - 85 * eased);
+            ctx.lineTo(410, 185);
+            ctx.fillStyle = "#7c3aed";
+            ctx.fill();
+
+            // Road
+            ctx.fillStyle = "#1e293b";
+            ctx.fillRect(0, 180, 450, 40);
+
+            ctx.fillStyle = "#e2e8f0";
+            for (let x = 20; x < 430; x += 60) {
+                ctx.fillRect(x, 198, 30, 4);
+            }
+
+            // Label
+            ctx.font = "bold 20px Inter, Arial";
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText("TravelEase", 22, 36);
+
+            if (progress < 1) {
+                requestAnimationFrame(drawTravelScene);
+            }
+        }
+
+        const canvasObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    drawTravelScene();
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.25 });
+
+        canvasObserver.observe(canvas);
+    </script>
+</body>
+
+</html>

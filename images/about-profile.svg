@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="TravelEase Scenic Illustration">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#5b21b6"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="28" fill="url(#skyGrad)"/>
+  <circle cx="295" cy="105" r="46" fill="url(#sunGrad)"/>
+  <polygon points="30,305 145,155 255,305" fill="#1e1b4b" opacity="0.9"/>
+  <polygon points="155,305 265,175 375,305" fill="#312e81" opacity="0.95"/>
+  <rect x="0" y="305" width="400" height="95" fill="#0f172a"/>
+  <path d="M0 328 Q100 310 200 328 T400 328" fill="none" stroke="#06b6d4" stroke-width="5"/>
+  <text x="200" y="370" text-anchor="middle" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800">TravelEase</text>
+</svg>

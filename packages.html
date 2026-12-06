@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelEase - Packages</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .package-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 2px solid var(--border);
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .package-card.selected {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .package-card > img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .thumbs {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .thumbs img {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            cursor: pointer;
+        }
+
+        .thumbs img.active {
+            border-color: var(--primary);
+        }
+
+        .package-card h4 {
+            color: var(--primary);
+            font-size: 20px;
+            margin: 8px 0;
+        }
+
+        .package-card p {
+            color: var(--muted);
+        }
+
+        .price-row,
+        .qty-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-row {
+            margin: 16px 0 8px;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .qty-controls {
+            gap: 10px;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .package-count {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .details-btn,
+        .toggle-btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .details-btn:hover,
+        .toggle-btn:hover,
+        .qty-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .details {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .details.show {
+            display: block;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .selection-panel,
+        .summary-box {
+            margin-top: 28px;
+            padding: 24px;
+            background: var(--white);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="home.html" class="logo">Travel<span>Ease</span></a>
+        <button id="menuToggle" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+        <nav id="mainNav">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="destinations.html">Destinations</a>
+            <a href="packages.html" class="active">Packages</a>
+            <a href="API.html">API</a>
+            <a href="bootstrap-page.html">Bootstrap</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="small-hero">
+            <span class="hero-badge">Curated Holiday Plans</span>
+            <h2>Explore Our Best Travel Packages</h2>
+            <p>Choose your dream package, adjust the number of travelers, and discover amazing destinations.</p>
+        </section>
+
+        <section class="section">
+            <div class="section-title">
+                <h2>Popular Packages</h2>
+                <p>Click any package card to select it, switch photos, and view trip details.</p>
+            </div>
+
+            <div class="package-grid">
+                <article class="package-card selected" data-name="Paradise Beach Escape" data-destination="Maldives"
+                    data-duration="5 Days / 4 Nights" data-unit-price="24999">
+                    <img class="package-image"
+                        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+                        alt="Paradise Beach Escape">
+                    <div class="thumbs">
+                        <img class="thumb active"
+                            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80"
+                            data-image="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+                            alt="Beach view 1">
+                        <img class="thumb"
+                            src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=300&q=80"
+                            data-image="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80"
+                            alt="Beach view 2">
+                        <img class="thumb"
+                            src="https://images.unsplash.com/photo-1468413253725-0d5181091126?auto=format&fit=crop&w=300&q=80"
+                            data-image="https://images.unsplash.com/photo-1468413253725-0d5181091126?auto=format&fit=crop&w=900&q=80"
+                            alt="Beach view 3">
+                    </div>
+                    <h4>Paradise Beach Escape</h4>
+                    <p>Relax in crystal-clear waters with luxury resort stays and guided island hopping.</p>
+                    <div class="price-row">
+                        <span class="price">&#8377;24,999</span>
+                        <div class="qty-controls">
+                            <button type="button" class="qty-btn" data-action="decrease">-</button>
+                            <span class="qty-value">1</span>
+                            <button type="button" class="qty-btn" data-action="increase">+</button>
+                        </div>
+                    </div>
+                    <div class="package-count">Travelers: 1</div>
+                    <button type="button" class="details-btn">Show Details</button>
+                    <div class="details">
+                        <strong>Includes:</strong> Return flights, beachfront resort, breakfast, and snorkeling tour.
+                    </div>
+                </article>
+
+                <article class="package-card" data-name="Mountain Adventure" data-destination="Swiss Alps"
+                    data-duration="7 Days / 6 Nights" data-unit-price="32999">
+                    <img class="package-image"
+                        src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=80"
+                        alt="Mountain Adventure">
+                    <div class="thumbs">
+                        <img class="thumb active"
+                            src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=300&q=80"
+                            data-image="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=80"
+                            alt="Mountain view 1">
+                        <img class="thumb"
+                            src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=300&q=80"
+                            data-image="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
+                            alt="Mountain view 2">
+                        <img class="thumb"
+                            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=300&q=80"
+                            data-image="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"
+                            alt="Mountain view 3">
+                    </div>
+                    <h4>Mountain Adventure</h4>
+                    <p>Enjoy scenic cable car rides, alpine trekking trails, and cozy mountain cabin stays.</p>
+                    <div class="price-row">
+                        <span class="price">&#8377;32,999</span>
+                        <div class="qty-controls">
+                            <button type="button" class="qty-btn" data-action="decrease">-</button>
+                            <span class="qty-value">1</span>
+                            <button type="button" class="qty-btn" data-action="increase">+</button>
+                        </div>
+                    </div>
+                    <div class="package-count">Travelers: 1</div>
+                    <button type="button" class="details-btn">Show Details</button>
+                    <div class="details">
+                        <strong>Includes:</strong> Trek guide, mountain rail pass, breakfast &amp; dinner, cabin stay.
+                    </div>
+                </article>
+            </div>
+
+            <div class="selection-panel">
+                <h3 id="selectedPackageName">Selected Package: Paradise Beach Escape</h3>
+                <p id="selectionMessage" style="color: var(--muted); margin: 8px 0 12px;">
+                    You have selected Paradise Beach Escape for your next travel journey.
+                </p>
+                <button type="button" class="toggle-btn" id="toggleSummary">Show Travel Summary</button>
+                <div class="summary-box hidden" id="summaryBox">
+                    <p><strong>Destination:</strong> <span id="summaryDestination">Maldives</span></p>
+                    <p><strong>Duration:</strong> <span id="summaryDuration">5 Days / 4 Nights</span></p>
+                    <p><strong>Booking Status:</strong> Ready for confirmation</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3>TravelEase</h3>
+                <p>Your trusted travel partner for amazing destinations and unforgettable journeys.</p>
+            </div>
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="API.html">API</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-box">
+                <h3>Contact</h3>
+                <p>Ahmedabad, Gujarat, India</p>
+                <p>+91 98765 43210</p>
+                <p>info@travelease.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TravelEase. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const cards = document.querySelectorAll(".package-card");
+        const selectedPackageName = document.getElementById("selectedPackageName");
+        const selectionMessage = document.getElementById("selectionMessage");
+        const summaryDestination = document.getElementById("summaryDestination");
+        const summaryDuration = document.getElementById("summaryDuration");
+        const summaryBox = document.getElementById("summaryBox");
+        const toggleSummaryBtn = document.getElementById("toggleSummary");
+
+        cards.forEach(card => {
+            card.addEventListener("click", () => {
+                cards.forEach(c => c.classList.remove("selected"));
+                card.classList.add("selected");
+
+                const name = card.dataset.name;
+                selectedPackageName.textContent = "Selected Package: " + name;
+                selectionMessage.textContent = "You have selected " + name + " for your next travel journey.";
+                summaryDestination.textContent = card.dataset.destination;
+                summaryDuration.textContent = card.dataset.duration;
+            });
+
+            let value = 1;
+            const unitPrice = Number(card.dataset.unitPrice);
+            const qtyEl = card.querySelector(".qty-value");
+            const countEl = card.querySelector(".package-count");
+            const priceEl = card.querySelector(".price");
+
+            const updateQtyDisplay = () => {
+                qtyEl.textContent = value;
+                countEl.textContent = "Travelers: " + value;
+                priceEl.textContent = "₹" + (unitPrice * value).toLocaleString("en-IN");
+            };
+
+            card.querySelector("[data-action='increase']").addEventListener("click", (e) => {
+                e.stopPropagation();
+                value++;
+                updateQtyDisplay();
+            });
+
+            card.querySelector("[data-action='decrease']").addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (value > 1) {
+                    value--;
+                    updateQtyDisplay();
+                }
+            });
+
+            const mainImage = card.querySelector(".package-image");
+            mainImage.addEventListener("mouseover", () => {
+                mainImage.style.transform = "scale(1.06)";
+            });
+            mainImage.addEventListener("mouseout", () => {
+                mainImage.style.transform = "scale(1)";
+            });
+
+            const thumbs = card.querySelectorAll(".thumb");
+            thumbs.forEach(thumb => {
+                thumb.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    thumbs.forEach(t => t.classList.remove("active"));
+                    thumb.classList.add("active");
+                    mainImage.src = thumb.dataset.image;
+                });
+            });
+        });
+
+        document.querySelectorAll(".details-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const details = btn.nextElementSibling;
+                details.classList.toggle("show");
+                btn.textContent = details.classList.contains("show") ? "Hide Details" : "Show Details";
+            });
+        });
+
+        toggleSummaryBtn.addEventListener("click", () => {
+            summaryBox.classList.toggle("hidden");
+            toggleSummaryBtn.textContent = summaryBox.classList.contains("hidden")
+                ? "Show Travel Summary"
+                : "Hide Travel Summary";
+        });
+    </script>
+</body>
+
+</html>
